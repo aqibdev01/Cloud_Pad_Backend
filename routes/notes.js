@@ -6,12 +6,14 @@ import Notes from "../models/Notes.js";
 const router = express.Router();
 
 router.get("/fetchAll", fetchUser, async (req, res) => {
+  let success = false
   try {
     const notes = await Notes.find({ user: req.user.id });
-    res.json(notes);
+    // res.json(notes);
+    res.json({success: true , note: notes});
   } catch (error) {
     console.log(error.message);
-    res.status(500).send("Some error occured");
+    res.status(500).json({success: success ,error: "Some error occured"});
   }
 });
 
@@ -20,11 +22,12 @@ router.post(
   fetchUser,
   [body("title", "Add a Title").exists()],
   async (req, res) => {
+    let success = false
     try {
       const { title, description, tag } = req.body;
       const errors = validationResult(req);
       if (!errors.isEmpty()) {
-        return res.status(400).json({ errors: errors.array() });
+        return res.status(400).json({success: success , error: errors.array() });
       }
       const note = new Notes({
         title: title,
@@ -33,15 +36,16 @@ router.post(
         user: req.user.id,
       });
       const addedNote = await note.save();
-      res.json(addedNote);
+      res.json({success: true ,note: addedNote});
     } catch (error) {
       console.log(error.message);
-      res.status(500).send("Some error occured");
+      res.status(500).json({success: success , error: "Some error occured" })
     }
   }
 );
 
 router.put("/updateNote/:id", fetchUser, async (req, res) => {
+  let success = false
   const { title, description, tag } = req.body;
   try {
     const newNote = {};
@@ -56,10 +60,10 @@ router.put("/updateNote/:id", fetchUser, async (req, res) => {
     }
     let note = await Notes.findById(req.params.id);
     if (!note) {
-      return res.status(404).send("No such note exists");
+      return res.status(404).json({success: success , error: "No such note exists" })
     }
     if (note.user.toString() !== req.user.id) {
-      return res.status(401).send("Not Allowed");
+      return res.status(401).json({success: success , error: "Not Allowed" })
     }
 
     note = await Notes.findByIdAndUpdate(
@@ -67,25 +71,26 @@ router.put("/updateNote/:id", fetchUser, async (req, res) => {
       { $set: newNote },
       { new: true }
     );
-    res.json({ note: note });
+    res.json({success: true, note: note });
   } catch (error) {
     console.log(error.message);
-    res.status(500).send("Some error occured");
+    res.status(500).json({success: success , error: "Some error occured" })
   }
 });
 
 router.delete("/deleteNote/:id", fetchUser, async (req, res) => {
+  let success = false
   try {
     let  note = await Notes.findById(req.params.id)
     if (note.user.toString() !== req.user.id){
-      return res.status(404).send("No such note exists")
+      return res.status(404).json({success: success , error: "No such note exists" })
     }
 
     note = await Notes.findByIdAndDelete(req.params.id)
-    res.json({Status: "Success", "Note deleted": note})
+    res.json({success: true, "Note deleted": note})
   } catch (error) {
     console.log(error.message);
-    res.status(500).send("Some error occured");
+    res.status(500).json({success: success , error: "Some error occured" })
   }
 });
 export default router;
