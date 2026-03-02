@@ -22,5 +22,4 @@ app.get('/', (req, res) => {
 
 
 app.listen(port, () => {
-  console.log(`Cloud Pad listening on https://localhost:${port}`)
 })

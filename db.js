@@ -1,5 +1,5 @@
 import mongoose from "mongoose";
-const mongoURI = "mongodb://localhost:27017/cloudPad"
+const mongoURI = "mongodb://root:examplepassword@mongo:27017/cloudPad?authSource=admin"
 
 const connectToMongo = async ()=>{
     await mongoose.connect(mongoURI)

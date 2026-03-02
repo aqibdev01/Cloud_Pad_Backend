@@ -1,24 +1,28 @@
 {
-  "name": "cloud_pad_backend",
+  "name": "cloudpad-backend",
   "version": "1.0.0",
-  "description": "Your notes app on the cloud",
+  "description": "Backend for Cloud Pad multi-tier app",
   "main": "index.js",
   "type": "module",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node index.js",
+    "dev": "nodemon index.js"
   },
-  "author": "",
-  "license": "ISC",
+  "engines": {
+    "node": ">=18.0.0"
+  },
   "dependencies": {
-    "bcryptjs": "^3.0.2",
-    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "mongoose": "^7.3.1",
     "dotenv": "^16.3.1",
-    "express": "^5.1.0",
-    "express-validator": "^7.2.1",
-    "jsonwebtoken": "^9.0.2",
-    "mongoose": "^8.17.0"
+    "jsonwebtoken": "^9.0.0",
+    "cors": "^2.8.5",
+    "express-validator": "^7.0.1",
+    "bcryptjs": "^2.4.3"
   },
   "devDependencies": {
-    "nodemon": "^3.1.10"
-  }
+    "nodemon": "^3.0.2"
+  },
+  "author": "Aqib Abdullah",
+  "license": "MIT"
 }
